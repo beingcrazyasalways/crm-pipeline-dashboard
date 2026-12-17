@@ -140,7 +140,7 @@ if (typeof document !== 'undefined') {
     var due = dueFollowUps(leads);
     $('due-count').textContent = due.length;
     $('due-list').innerHTML = due.length ? due.map(function (l) {
-      return '<div class="due-item' + (l.overdue ? ' overdue' : '') + '" data-id="' + l.id + '" tabindex="0"><span><strong>' + esc(l.company) + '</strong> · ' + esc(l.name) + ' · ' + esc(l.stage) + '</span><span class="tag ' + (l.overdue ? 'red' : 'amber') + '">' + (l.overdue ? 'Overdue · ' : 'Due today · ') + esc(l.followUp) + '</span></div>';
+      return '<div class="due-item' + (l.overdue ? ' overdue' : '') + '" data-id="' + esc(l.id) + '" tabindex="0"><span><strong>' + esc(l.company) + '</strong> · ' + esc(l.name) + ' · ' + esc(l.stage) + '</span><span class="tag ' + (l.overdue ? 'red' : 'amber') + '">' + (l.overdue ? 'Overdue · ' : 'Due today · ') + esc(l.followUp) + '</span></div>';
     }).join('') : '<p class="muted">Nothing due. Nice.</p>';
     document.querySelectorAll('.due-item').forEach(function (el) {
       el.addEventListener('click', function () { openPanel(el.getAttribute('data-id')); });
@@ -150,16 +150,16 @@ if (typeof document !== 'undefined') {
   function cardHTML(l) {
     var idx = STAGES.indexOf(l.stage);
     var due = isOpen(l) && l.followUp && l.followUp <= todayString();
-    return '<article class="card" draggable="true" data-id="' + l.id + '" tabindex="0" aria-label="' + esc(l.company) + '">' +
+    return '<article class="card" draggable="true" data-id="' + esc(l.id) + '" tabindex="0" aria-label="' + esc(l.company) + '">' +
       '<h4>' + esc(l.company) + '</h4>' +
       '<p><strong style="color:var(--text)">' + esc(l.name) + '</strong>' + (l.contact ? ' · ' + esc(l.contact) : '') + '</p>' +
-      '<p class="val">' + fullINR(l.value) + ' · ' + l.probability + '% probability</p>' +
-      '<div class="prob"><i style="width:' + l.probability + '%"></i></div>' +
+      '<p class="val">' + fullINR(l.value) + ' · ' + esc(l.probability) + '% probability</p>' +
+      '<div class="prob"><i style="width:' + esc(l.probability) + '%"></i></div>' +
       '<p>Close: ' + esc(l.expectedClose || '—') + ' · Follow-up: ' + esc(l.followUp || '—') + (due ? ' <span class="tag red">due</span>' : '') + '</p>' +
       '<p>' + esc(l.note || '') + '</p>' +
       '<div class="row"><span class="tag">' + esc(l.source) + '</span><span class="move">' +
-      '<button type="button" data-move="-1" data-id="' + l.id + '" aria-label="Move to previous stage" ' + (idx === 0 ? 'disabled' : '') + '>◀</button>' +
-      '<button type="button" data-move="1" data-id="' + l.id + '" aria-label="Move to next stage" ' + (idx === STAGES.length - 1 ? 'disabled' : '') + '>▶</button>' +
+      '<button type="button" data-move="-1" data-id="' + esc(l.id) + '" aria-label="Move to previous stage" ' + (idx === 0 ? 'disabled' : '') + '>◀</button>' +
+      '<button type="button" data-move="1" data-id="' + esc(l.id) + '" aria-label="Move to next stage" ' + (idx === STAGES.length - 1 ? 'disabled' : '') + '>▶</button>' +
       '</span></div></article>';
   }
 

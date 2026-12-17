@@ -1,28 +1,39 @@
-# CRM Sales Pipeline Dashboard
+# The Sales Floor — CRM Sales Pipeline Dashboard
 
-A front-end CRM sales pipeline demo — Kanban board, weighted forecast, and follow-up reminders — built with vanilla HTML, CSS, and JavaScript. No build step, no backend, no external APIs.
+**Workshop No. 5 of [The Builder's Atlas](https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects)** — a front-end CRM sales pipeline demo: Kanban board, weighted forecast, and follow-up reminders, built with vanilla HTML, CSS, and JavaScript. No build step, no backend, no external APIs.
 
 **Live demo:** https://beingcrazyasalways.github.io/crm-pipeline-dashboard/
-**Portfolio:** https://beingcrazyasalways.github.io/Suryansh-Portfolio/
+**Portfolio:** https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects
 
 > Honest note: this is a front-end demo with fictional sample data. It is not connected to a real CRM, and all data is stored only in your browser's localStorage.
 
 ## Features
 
 - **6-stage Kanban pipeline** — New → Contacted → Qualified → Proposal → Won → Lost, with per-column lead counts and deal-value totals
-- **Lead cards** — company/deal, person, contact, value (₹), probability %, expected close date, source (Website, Instagram DM, Referral, Email Outreach, Walk-in), last activity note, follow-up date
+- **Lead cards** — company/deal, person, contact, value (₹, Indian `en-IN` formatting), probability %, expected close date, source (Website, Instagram DM, Referral, Email Outreach, Walk-in), last activity note, follow-up date
 - **Move leads** via HTML5 drag-and-drop, plus ◀ ▶ fallback buttons on every card for mobile and accessibility
 - **Add / edit / delete leads** — click any card to open the detail/edit panel; probability is auto-suggested from the selected stage
-- **Follow-up reminders** — "Due today / Overdue" panel for open leads whose follow-up date is today or earlier, with overdue items highlighted red
+- **Follow-up reminders** — "Due today / Overdue" panel for open leads whose follow-up date is today or earlier, with overdue items highlighted
 - **Stats header** — total pipeline value, weighted forecast (Σ value × probability for open stages), won revenue, win rate, conversion-by-stage bars, average deal size
 - **Search & filter** by text and lead source
 - **Persistence** — 12 realistic fictional Indian SMB sample leads seeded on first load, saved to localStorage, with a "Reset sample data" button
 
+## Design — The Sales Floor
+
+Part of The Builder's Atlas family: a shared parent strip/footer, stamp-in title, press-down buttons and a dashed route divider, with this workshop's own motif — warehouse-shelf Kanban columns with stencil stage labels, tally marks and tabular ₹ figures.
+
+- **Themes:** Midnight Atlas (dark, default) + Daylight Atlas (light), toggled from the parent strip and persisted in `localStorage` (`atlas-theme`).
+- **Palette (dark):** Ink Black `#0B0C0E` · Panel `#141619` · Raised `#1C1F23` · Hairline `#2A2E33` · Bone `#EDE9E1` · Ash `#9BA1A8` · Faint `#6B7178` · accent Ember Amber `#E9A13B`.
+- **Palette (light):** Paper `#FAF8F3` · Panel `#FFFFFF` · Raised `#F1EEE6` · Hairline `#E2DED3` · Ink `#17181A` · Slate `#5C6268` · Faint `#8A8F96` · accent Ember Amber `#B97A14`.
+- **Fonts:** Barlow Condensed (stencil-style labels, figures) + Inter, via Google Fonts.
+- Responsive from small phones to TV widths; the board scrolls horizontally with snap on small screens. `prefers-reduced-motion` respected.
+
 ## Tech
 
-- HTML5, CSS3 (dark glass theme, Space Grotesk + Inter), vanilla JavaScript
+- HTML5, CSS3, vanilla JavaScript
 - Pure, testable logic functions (weighted forecast, win rate, stage conversion, due-follow-up detection, stage probability defaults) exported for Node tests
-- Responsive layout — pipeline columns scroll horizontally on mobile
+- `theme-init.js` sets the theme before paint (keeps the CSP free of inline scripts)
+- Money formatted with `toLocaleString('en-IN')` (₹)
 
 ## Run locally
 
@@ -35,4 +46,4 @@ npx serve .
 
 ## Built by
 
-Suryansh Thakur — web developer & tech support executive, Delhi NCR.
+Suryansh Thakur — web developer & tech support executive, Delhi NCR. Front-end demo, runs entirely in your browser. Part of The Builder's Atlas.

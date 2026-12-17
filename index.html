@@ -1,26 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CRM Sales Pipeline Dashboard — Front-end Demo</title>
-<meta name="description" content="A front-end CRM sales pipeline demo with sample data. Kanban stages, weighted forecast, follow-up reminders. Built by Suryansh Thakur.">
+<title>The Sales Floor — CRM Sales Pipeline Dashboard | Suryansh Thakur</title>
+<meta name="description" content="Workshop No. 5 of The Builder's Atlas: a front-end CRM sales pipeline demo with sample data. Kanban stages, weighted forecast, follow-up reminders. Built by Suryansh Thakur.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<script src="theme-init.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar">
+
+<div class="atlas-strip">
+  <div class="wrap atlas-strip-inner">
+    <a class="atlas-brand" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" rel="noopener noreferrer" aria-label="The Builder's Atlas — portfolio projects">
+      <svg class="compass" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle class="compass-ring" cx="20" cy="20" r="17"/><circle class="compass-ring-inner" cx="20" cy="20" r="11.5"/><path class="compass-tick" d="M20 2v5M20 33v5M2 20h5M33 20h5"/><text class="compass-st" x="20" y="24">ST</text></svg>
+      <span class="atlas-strip-text">Workshop No. 5 — a Suryansh Thakur build · Part of The Builder's Atlas</span>
+    </a>
+    <div class="atlas-strip-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" aria-pressed="false">◐ Theme</button>
+      <a class="atlas-back" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" rel="noopener noreferrer">← Back to the Atlas</a>
+    </div>
+  </div>
+</div>
+
+<header class="topbar wrap">
   <div>
-    <p class="eyebrow">Portfolio Demo · CRM / Sales Ops</p>
-    <h1>CRM Sales Pipeline Dashboard</h1>
+    <p class="eyebrow">Workshop No. 5 · The Sales Floor — CRM / Sales Ops</p>
+    <h1 class="stamp-in">CRM Sales Pipeline Dashboard</h1>
     <p class="sub">Front-end demo · sample data · stored in your browser</p>
   </div>
-  <a class="back-link" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/">← Back to portfolio</a>
 </header>
 
-<main>
+<main class="wrap">
   <section class="stats" aria-label="Pipeline statistics">
     <article class="stat"><span>Total pipeline value</span><strong id="stat-total">₹0</strong><small>Open + won deals</small></article>
     <article class="stat"><span>Weighted forecast</span><strong id="stat-forecast">₹0</strong><small>Σ value × probability (open)</small></article>
@@ -32,6 +47,8 @@
       <div id="conversion-bars"></div>
     </article>
   </section>
+
+  <div class="route-divider" aria-hidden="true"></div>
 
   <section class="toolbar" aria-label="Search and actions">
     <input id="search" type="search" placeholder="Search company, person, note…" aria-label="Search leads">
@@ -81,9 +98,19 @@
   </form>
 </div>
 
-<footer>
-  <p>Built by Suryansh Thakur · Front-end demo — not connected to a real CRM.</p>
-  <p class="muted">Sample data only — all leads are fictional and stored locally in your browser (localStorage).</p>
+<footer class="atlas-footer">
+  <div class="wrap">
+    <p>Built by Suryansh Thakur — front-end demo, runs entirely in your browser. Part of The Builder's Atlas.</p>
+    <p class="footer-links">
+      <a href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" rel="noopener noreferrer">Portfolio — The Builder's Atlas</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/beingcrazyasalways/crm-pipeline-dashboard" rel="noopener noreferrer">GitHub — crm-pipeline-dashboard</a>
+      <span class="palette-dots" aria-label="Demo palette: ember amber accent on the Midnight Atlas base">
+        <span class="palette-dot dot-swatch-accent"></span><span class="palette-dot dot-swatch-text"></span><span class="palette-dot dot-swatch-muted"></span><span class="palette-dot dot-swatch-line"></span>
+      </span>
+    </p>
+    <p class="muted">Front-end demo — not connected to a real CRM. Sample data only — all leads are fictional and stored locally in your browser (localStorage).</p>
+  </div>
 </footer>
 <script src="app.js"></script>
 </body>
