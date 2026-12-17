@@ -8,6 +8,44 @@ var SOURCES = ['Website', 'Instagram DM', 'Referral', 'Email Outreach', 'Walk-in
 var STAGE_PROBABILITY = { New: 10, Contacted: 25, Qualified: 50, Proposal: 75, Won: 100, Lost: 0 };
 var STORAGE_KEY = 'crm-pipeline-dashboard-v1';
 
+/* ---------- i18n (AtlasI18n runtime in i18n.js; stage/source IDs stay English) ---------- */
+
+function t(key, vars) {
+  var I = (typeof AtlasI18n !== 'undefined') ? AtlasI18n : null;
+  if (I && typeof I.t === 'function') return I.t(key, vars);
+  return key;
+}
+function currentLang() {
+  var I = (typeof AtlasI18n !== 'undefined') ? AtlasI18n : null;
+  return (I && I.lang === 'ja') ? 'ja' : 'en';
+}
+function stageLabel(stage) { return t('stage.' + stage); }
+function sourceLabel(source) { return t('source.' + source); }
+function fmtDate(iso) {
+  if (!iso) return '—';
+  if (currentLang() !== 'ja') return iso;
+  var parts = String(iso).split('-');
+  if (parts.length !== 3) return iso;
+  return new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' })
+    .format(new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+}
+
+/* Seed leads are stored canonically (English); company/note display localizes by
+   seed ID only while the stored value still equals the canonical seed value.
+   Person names stay; user edits are never translated. */
+var SEED_CANONICAL = {};
+seedLeads().forEach(function (l) { SEED_CANONICAL[l.id] = { company: l.company, note: l.note }; });
+function displayCompany(lead) {
+  var c = lead && SEED_CANONICAL[lead.id];
+  if (c && lead.company === c.company) return t('seed.' + lead.id + '.company');
+  return lead ? lead.company : '';
+}
+function displayNote(lead) {
+  var c = lead && SEED_CANONICAL[lead.id];
+  if (c && lead.note === c.note) return t('seed.' + lead.id + '.note');
+  return lead ? (lead.note || '') : '';
+}
+
 function stageProbability(stage) {
   return Object.prototype.hasOwnProperty.call(STAGE_PROBABILITY, stage) ? STAGE_PROBABILITY[stage] : 10;
 }
@@ -120,7 +158,8 @@ if (typeof document !== 'undefined') {
   function filtered() {
     var q = $('search').value.trim().toLowerCase(), src = $('source-filter').value;
     return leads.filter(function (l) {
-      var hit = !q || (l.name + ' ' + l.company + ' ' + l.note + ' ' + l.contact).toLowerCase().indexOf(q) !== -1;
+      var hay = (l.name + ' ' + l.company + ' ' + displayCompany(l) + ' ' + l.note + ' ' + displayNote(l) + ' ' + l.contact + ' ' + stageLabel(l.stage) + ' ' + sourceLabel(l.source)).toLowerCase();
+      var hit = !q || hay.indexOf(q) !== -1;
       return hit && (!src || l.source === src);
     });
   }
@@ -131,17 +170,24 @@ if (typeof document !== 'undefined') {
     $('stat-won').textContent = fullINR(wonRevenue(leads));
     $('stat-winrate').textContent = winRate(leads) + '%';
     $('stat-avg').textContent = fullINR(averageDealSize(leads));
-    $('conversion-bars').innerHTML = stageConversion(leads).map(function (c) {
-      return '<div class="bar-row"><span>' + c.stage + '</span><span class="bar"><i style="width:' + c.percent + '%"></i></span><span>' + c.percent + '%</span></div>';
-    }).join('');
+    var bars = $('conversion-bars');
+    bars.innerHTML = '';
+    stageConversion(leads).forEach(function (c) {
+      var row = document.createElement('div');
+      row.className = 'bar-row';
+      row.innerHTML = '<span>' + esc(stageLabel(c.stage)) + '</span><span class="bar"><i></i></span><span>' + c.percent + '%</span>';
+      row.querySelector('i').style.width = c.percent + '%';
+      bars.appendChild(row);
+    });
   }
 
   function renderDue() {
     var due = dueFollowUps(leads);
     $('due-count').textContent = due.length;
     $('due-list').innerHTML = due.length ? due.map(function (l) {
-      return '<div class="due-item' + (l.overdue ? ' overdue' : '') + '" data-id="' + esc(l.id) + '" tabindex="0"><span><strong>' + esc(l.company) + '</strong> · ' + esc(l.name) + ' · ' + esc(l.stage) + '</span><span class="tag ' + (l.overdue ? 'red' : 'amber') + '">' + (l.overdue ? 'Overdue · ' : 'Due today · ') + esc(l.followUp) + '</span></div>';
-    }).join('') : '<p class="muted">Nothing due. Nice.</p>';
+      var when = l.overdue ? t('due.overdue', { date: fmtDate(l.followUp) }) : t('due.today', { date: fmtDate(l.followUp) });
+      return '<div class="due-item' + (l.overdue ? ' overdue' : '') + '" data-id="' + esc(l.id) + '" tabindex="0"><span><strong>' + esc(displayCompany(l)) + '</strong> · ' + esc(l.name) + ' · ' + esc(stageLabel(l.stage)) + '</span><span class="tag ' + (l.overdue ? 'red' : 'amber') + '">' + esc(when) + '</span></div>';
+    }).join('') : '<p class="muted">' + esc(t('due.empty')) + '</p>';
     document.querySelectorAll('.due-item').forEach(function (el) {
       el.addEventListener('click', function () { openPanel(el.getAttribute('data-id')); });
     });
@@ -150,26 +196,27 @@ if (typeof document !== 'undefined') {
   function cardHTML(l) {
     var idx = STAGES.indexOf(l.stage);
     var due = isOpen(l) && l.followUp && l.followUp <= todayString();
-    return '<article class="card" draggable="true" data-id="' + esc(l.id) + '" tabindex="0" aria-label="' + esc(l.company) + '">' +
-      '<h4>' + esc(l.company) + '</h4>' +
-      '<p><strong style="color:var(--text)">' + esc(l.name) + '</strong>' + (l.contact ? ' · ' + esc(l.contact) : '') + '</p>' +
-      '<p class="val">' + fullINR(l.value) + ' · ' + esc(l.probability) + '% probability</p>' +
-      '<div class="prob"><i style="width:' + esc(l.probability) + '%"></i></div>' +
-      '<p>Close: ' + esc(l.expectedClose || '—') + ' · Follow-up: ' + esc(l.followUp || '—') + (due ? ' <span class="tag red">due</span>' : '') + '</p>' +
-      '<p>' + esc(l.note || '') + '</p>' +
-      '<div class="row"><span class="tag">' + esc(l.source) + '</span><span class="move">' +
-      '<button type="button" data-move="-1" data-id="' + esc(l.id) + '" aria-label="Move to previous stage" ' + (idx === 0 ? 'disabled' : '') + '>◀</button>' +
-      '<button type="button" data-move="1" data-id="' + esc(l.id) + '" aria-label="Move to next stage" ' + (idx === STAGES.length - 1 ? 'disabled' : '') + '>▶</button>' +
+    return '<article class="card" draggable="true" data-id="' + esc(l.id) + '" tabindex="0" aria-label="' + esc(displayCompany(l)) + '">' +
+      '<h4>' + esc(displayCompany(l)) + '</h4>' +
+      '<p><strong class="card-name">' + esc(l.name) + '</strong>' + (l.contact ? ' · ' + esc(l.contact) : '') + '</p>' +
+      '<p class="val">' + fullINR(l.value) + ' · ' + esc(t('card.probability', { p: l.probability })) + '</p>' +
+      '<div class="prob"><i data-w="' + esc(l.probability) + '"></i></div>' +
+      '<p>' + esc(t('card.close', { date: fmtDate(l.expectedClose) })) + ' · ' + esc(t('card.followUp', { date: fmtDate(l.followUp) })) + (due ? ' <span class="tag red">' + esc(t('card.dueTag')) + '</span>' : '') + '</p>' +
+      '<p>' + esc(displayNote(l)) + '</p>' +
+      '<div class="row"><span class="tag">' + esc(sourceLabel(l.source)) + '</span><span class="move">' +
+      '<button type="button" data-move="-1" data-id="' + esc(l.id) + '" aria-label="' + esc(t('card.movePrev')) + '" ' + (idx === 0 ? 'disabled' : '') + '>◀</button>' +
+      '<button type="button" data-move="1" data-id="' + esc(l.id) + '" aria-label="' + esc(t('card.moveNext')) + '" ' + (idx === STAGES.length - 1 ? 'disabled' : '') + '>▶</button>' +
       '</span></div></article>';
   }
 
   function renderBoard() {
     var list = filtered();
     $('board').innerHTML = STAGES.map(function (stage) {
-      var t = columnTotals(list, stage);
-      var cards = list.filter(function (l) { return l.stage === stage; }).map(cardHTML).join('') || '<p class="muted">No leads</p>';
-      return '<section class="column" data-stage="' + stage + '"><h3>' + stage + '</h3><div class="col-meta">' + t.count + ' leads · ' + fullINR(t.value) + '</div>' + cards + '</section>';
+      var totals = columnTotals(list, stage);
+      var cards = list.filter(function (l) { return l.stage === stage; }).map(cardHTML).join('') || '<p class="muted">' + esc(t('board.noLeads')) + '</p>';
+      return '<section class="column" data-stage="' + stage + '"><h3>' + esc(stageLabel(stage)) + '</h3><div class="col-meta">' + esc(t('board.colMeta', { n: totals.count, value: fullINR(totals.value) })) + '</div>' + cards + '</section>';
     }).join('');
+    document.querySelectorAll('.prob i[data-w]').forEach(function (el) { el.style.width = el.getAttribute('data-w') + '%'; });
     bindBoard();
   }
 
@@ -205,24 +252,30 @@ if (typeof document !== 'undefined') {
 
   function openPanel(id) {
     var l = id ? leads.find(function (x) { return x.id === id; }) : null;
-    $('panel-title').textContent = l ? 'Lead details' : 'Add lead';
+    $('panel-title').textContent = l ? t('panel.detailsTitle') : t('panel.addTitle');
     $('f-id').value = l ? l.id : '';
-    $('f-name').value = l ? l.name : ''; $('f-company').value = l ? l.company : '';
+    $('f-name').value = l ? l.name : ''; $('f-company').value = l ? displayCompany(l) : '';
     $('f-contact').value = l ? l.contact : ''; $('f-value').value = l ? l.value : '';
     $('f-stage').value = l ? l.stage : 'New';
     $('f-probability').value = l ? l.probability : stageProbability('New');
     $('f-source').value = l ? l.source : 'Website';
     $('f-close').value = l ? l.expectedClose : offsetDate(14);
     $('f-followup').value = l ? l.followUp : offsetDate(2);
-    $('f-note').value = l ? l.note : '';
+    $('f-note').value = l ? displayNote(l) : '';
     $('delete-lead').classList.toggle('hidden', !l);
     $('panel-overlay').classList.remove('hidden');
     $('f-name').focus();
   }
   function closePanel() { $('panel-overlay').classList.add('hidden'); }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    $('f-stage').innerHTML = STAGES.map(function (s) { return '<option>' + s + '</option>'; }).join('');
+  function buildStageOptions() {
+    var cur = $('f-stage').value || 'New';
+    $('f-stage').innerHTML = STAGES.map(function (s) { return '<option value="' + s + '">' + esc(stageLabel(s)) + '</option>'; }).join('');
+    $('f-stage').value = STAGES.indexOf(cur) >= 0 ? cur : 'New';
+  }
+
+  function init() {
+    buildStageOptions();
     $('f-stage').addEventListener('change', function () { $('f-probability').value = stageProbability($('f-stage').value); });
     load(); render();
     $('search').addEventListener('input', renderBoard);
@@ -236,6 +289,13 @@ if (typeof document !== 'undefined') {
     $('delete-lead').addEventListener('click', function () {
       var id = $('f-id').value; leads = leads.filter(function (l) { return l.id !== id; }); save(); closePanel(); render();
     });
+    document.addEventListener('atlas:langchange', function () {
+      buildStageOptions();
+      if (!$('panel-overlay').classList.contains('hidden')) {
+        $('panel-title').textContent = $('f-id').value ? t('panel.detailsTitle') : t('panel.addTitle');
+      }
+      render();
+    });
     $('lead-form').addEventListener('submit', function (e) {
       e.preventDefault();
       var id = $('f-id').value;
@@ -245,13 +305,21 @@ if (typeof document !== 'undefined') {
         probability: Math.max(0, Math.min(100, Number($('f-probability').value) || stageProbability($('f-stage').value))),
         source: $('f-source').value, expectedClose: $('f-close').value, followUp: $('f-followup').value, note: $('f-note').value.trim()
       };
-      if (id) { Object.assign(leads.find(function (l) { return l.id === id; }), data); }
+      if (id) {
+        var canon = SEED_CANONICAL[id];
+        if (canon && data.company === t('seed.' + id + '.company')) data.company = canon.company;
+        if (canon && data.note === t('seed.' + id + '.note')) data.note = canon.note;
+        Object.assign(leads.find(function (l) { return l.id === id; }), data);
+      }
       else { data.id = 'lead-' + Date.now(); leads.unshift(data); }
       save(); closePanel(); render();
     });
-  });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { STAGES, SOURCES, stageProbability, weightedForecast, totalPipelineValue, wonRevenue, winRate, averageDealSize, stageConversion, columnTotals, dueFollowUps, moveStage, formatINR, seedLeads, todayString };
+  module.exports = { STAGES, SOURCES, stageProbability, weightedForecast, totalPipelineValue, wonRevenue, winRate, averageDealSize, stageConversion, columnTotals, dueFollowUps, moveStage, formatINR, fullINR, seedLeads, todayString, stageLabel, sourceLabel, fmtDate, displayCompany, displayNote, isOpen };
 }

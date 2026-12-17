@@ -20,12 +20,12 @@ html{font-size:16px;scroll-behavior:smooth}
 html,body{overflow-x:hidden}
 body{
   margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
   line-height:1.55;font-size:1rem;min-height:100vh;
 }
 img,svg{max-width:100%}
 .wrap{width:min(1100px,calc(100% - 2rem));margin-inline:auto}
-h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;margin:0;line-height:1.1}
+h1,h2{font-family:"Barlow Condensed",Inter,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",sans-serif;margin:0;line-height:1.1}
 h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:700;letter-spacing:.01em;text-transform:uppercase}
 h2{font-size:clamp(1.25rem,2.4vw,1.5rem);font-weight:600;letter-spacing:.03em;text-transform:uppercase}
 a{color:var(--text)}
@@ -185,4 +185,22 @@ a{color:var(--text)}
   html{scroll-behavior:auto}
   .stamp-in{animation:none}
   *{transition:none !important}
+}
+
+/* Language switcher + Japanese layout safety */
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--panel);overflow:hidden;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.lang-btn{min-height:44px;min-width:44px;padding:8px 14px;border:none;background:transparent;color:var(--muted);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.lang-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.lang-btn:hover{color:var(--text)}
+.lang-btn[aria-pressed="true"]:hover{color:var(--on-accent)}
+.card-name{color:var(--text)}
+.card p,.card h4,.due-item,.hint,.sub{overflow-wrap:break-word}
+:root[data-lang="ja"] body{line-height:1.7}
+:root[data-lang="ja"] .stat span{letter-spacing:.04em;text-transform:none}
+:root[data-lang="ja"] .eyebrow{letter-spacing:.06em}
+:root[data-lang="ja"] .column h3{letter-spacing:.04em}
+@media(max-width:480px){
+  .atlas-strip-actions{width:100%}
+  .lang-btn{padding:8px 10px}
+  .theme-toggle,.atlas-back{padding:8px 10px}
 }

@@ -1,117 +1,133 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Sales Floor — CRM Sales Pipeline Dashboard | Suryansh Thakur</title>
-<meta name="description" content="Workshop No. 5 of The Builder's Atlas: a front-end CRM sales pipeline demo with sample data. Kanban stages, weighted forecast, follow-up reminders. Built by Suryansh Thakur.">
+<title data-i18n-meta="meta.title">The Sales Floor — CRM Sales Pipeline Dashboard | Suryansh Thakur</title>
+<meta name="description" data-i18n-meta="meta.description" content="Workshop No. 5 of The Builder's Atlas: a front-end CRM sales pipeline demo with sample data. Kanban stages, weighted forecast, follow-up reminders. Built by Suryansh Thakur.">
+<meta property="og:type" content="website">
+<meta property="og:title" data-i18n-meta="meta.ogTitle" content="The Sales Floor — CRM Sales Pipeline Dashboard">
+<meta property="og:description" data-i18n-meta="meta.ogDescription" content="Front-end demo with fictional sample data: Kanban pipeline stages, weighted forecast, and follow-up reminders. Runs entirely in your browser.">
+<meta property="og:url" content="https://beingcrazyasalways.github.io/crm-pipeline-dashboard/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" data-i18n-meta="meta.ogTitle" content="The Sales Floor — CRM Sales Pipeline Dashboard">
+<meta name="twitter:description" data-i18n-meta="meta.ogDescription" content="Front-end demo with fictional sample data: Kanban pipeline stages, weighted forecast, and follow-up reminders. Runs entirely in your browser.">
+<link rel="canonical" href="https://beingcrazyasalways.github.io/crm-pipeline-dashboard/">
+<link rel="alternate" hreflang="en" href="https://beingcrazyasalways.github.io/crm-pipeline-dashboard/?lang=en">
+<link rel="alternate" hreflang="ja" href="https://beingcrazyasalways.github.io/crm-pipeline-dashboard/?lang=ja">
+<link rel="alternate" hreflang="x-default" href="https://beingcrazyasalways.github.io/crm-pipeline-dashboard/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'">
-<script src="theme-init.js?v=2"></script>
+<script src="theme-init.js?v=3"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
 <div class="atlas-strip">
   <div class="wrap atlas-strip-inner">
-    <a class="atlas-brand" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" rel="noopener noreferrer" aria-label="The Builder's Atlas — portfolio projects">
+    <a class="atlas-brand" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" rel="noopener noreferrer" data-i18n-attr="aria-label:common.brandAria" aria-label="The Builder's Atlas — portfolio projects">
       <svg class="compass" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle class="compass-ring" cx="20" cy="20" r="17"/><circle class="compass-ring-inner" cx="20" cy="20" r="11.5"/><path class="compass-tick" d="M20 2v5M20 33v5M2 20h5M33 20h5"/><text class="compass-st" x="20" y="24">ST</text></svg>
-      <span class="atlas-strip-text">Workshop No. 5 — a Suryansh Thakur build · Part of The Builder's Atlas</span>
+      <span class="atlas-strip-text" data-i18n="common.stripText">Workshop No. 5 — a Suryansh Thakur build · Part of The Builder's Atlas</span>
     </a>
     <div class="atlas-strip-actions">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" aria-pressed="false">◐ Theme</button>
-      <a class="atlas-back" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" rel="noopener noreferrer">← Back to the Atlas</a>
+      <div class="lang-switch" role="group" aria-label="Language / 言語">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日本語</button>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" data-i18n-attr="aria-label:common.themeAria" aria-label="Toggle light and dark theme" aria-pressed="false">◐ <span data-i18n="common.theme">Theme</span></button>
+      <a class="atlas-back" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" rel="noopener noreferrer" data-i18n="common.backToAtlas">← Back to the Atlas</a>
     </div>
   </div>
 </div>
 
 <header class="topbar wrap">
   <div>
-    <p class="eyebrow">Workshop No. 5 · The Sales Floor — CRM / Sales Ops</p>
-    <h1 class="stamp-in">CRM Sales Pipeline Dashboard</h1>
-    <p class="sub">Front-end demo · sample data · stored in your browser</p>
+    <p class="eyebrow" data-i18n="header.eyebrow">Workshop No. 5 · The Sales Floor — CRM / Sales Ops</p>
+    <h1 class="stamp-in" data-i18n="header.title">CRM Sales Pipeline Dashboard</h1>
+    <p class="sub" data-i18n="header.sub">Front-end demo · sample data · stored in your browser</p>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="stats" aria-label="Pipeline statistics">
-    <article class="stat"><span>Total pipeline value</span><strong id="stat-total">₹0</strong><small>Open + won deals</small></article>
-    <article class="stat"><span>Weighted forecast</span><strong id="stat-forecast">₹0</strong><small>Σ value × probability (open)</small></article>
-    <article class="stat"><span>Won revenue</span><strong id="stat-won">₹0</strong><small>Closed-won deals</small></article>
-    <article class="stat"><span>Win rate</span><strong id="stat-winrate">0%</strong><small>Won ÷ (Won + Lost)</small></article>
-    <article class="stat"><span>Avg. deal size</span><strong id="stat-avg">₹0</strong><small>Across all leads</small></article>
+  <section class="stats" data-i18n-attr="aria-label:stats.aria" aria-label="Pipeline statistics">
+    <article class="stat"><span data-i18n="stats.total">Total pipeline value</span><strong id="stat-total">₹0</strong><small data-i18n="stats.totalHint">Open + won deals</small></article>
+    <article class="stat"><span data-i18n="stats.forecast">Weighted forecast</span><strong id="stat-forecast">₹0</strong><small data-i18n="stats.forecastHint">Σ value × probability (open)</small></article>
+    <article class="stat"><span data-i18n="stats.won">Won revenue</span><strong id="stat-won">₹0</strong><small data-i18n="stats.wonHint">Closed-won deals</small></article>
+    <article class="stat"><span data-i18n="stats.winRate">Win rate</span><strong id="stat-winrate">0%</strong><small data-i18n="stats.winRateHint">Won ÷ (Won + Lost)</small></article>
+    <article class="stat"><span data-i18n="stats.avg">Avg. deal size</span><strong id="stat-avg">₹0</strong><small data-i18n="stats.avgHint">Across all leads</small></article>
     <article class="stat conversion">
-      <span>Conversion by stage</span>
+      <span data-i18n="stats.conversion">Conversion by stage</span>
       <div id="conversion-bars"></div>
     </article>
   </section>
 
   <div class="route-divider" aria-hidden="true"></div>
 
-  <section class="toolbar" aria-label="Search and actions">
-    <input id="search" type="search" placeholder="Search company, person, note…" aria-label="Search leads">
-    <select id="source-filter" aria-label="Filter by source">
-      <option value="">All sources</option>
-      <option>Website</option><option>Instagram DM</option><option>Referral</option><option>Email Outreach</option><option>Walk-in</option>
+  <section class="toolbar" data-i18n-attr="aria-label:toolbar.aria" aria-label="Search and actions">
+    <input id="search" type="search" data-i18n-attr="placeholder:toolbar.searchPlaceholder;aria-label:toolbar.searchAria" placeholder="Search company, person, note…" aria-label="Search leads">
+    <select id="source-filter" data-i18n-attr="aria-label:toolbar.sourceAria" aria-label="Filter by source">
+      <option value="" data-i18n="toolbar.allSources">All sources</option>
+      <option value="Website" data-i18n="source.Website">Website</option><option value="Instagram DM" data-i18n="source.Instagram DM">Instagram DM</option><option value="Referral" data-i18n="source.Referral">Referral</option><option value="Email Outreach" data-i18n="source.Email Outreach">Email Outreach</option><option value="Walk-in" data-i18n="source.Walk-in">Walk-in</option>
     </select>
-    <button id="open-add" class="btn primary" type="button">+ Add lead</button>
-    <button id="reset-data" class="btn" type="button">Reset sample data</button>
+    <button id="open-add" class="btn primary" type="button" data-i18n="toolbar.addLead">+ Add lead</button>
+    <button id="reset-data" class="btn" type="button" data-i18n="toolbar.reset">Reset sample data</button>
   </section>
 
-  <section class="reminders" aria-label="Follow-up reminders">
-    <h2>⏰ Due today / Overdue <span id="due-count" class="badge">0</span></h2>
-    <div id="due-list"><p class="muted">Nothing due. Nice.</p></div>
+  <section class="reminders" data-i18n-attr="aria-label:due.aria" aria-label="Follow-up reminders">
+    <h2><span data-i18n="due.title">⏰ Due today / Overdue</span> <span id="due-count" class="badge">0</span></h2>
+    <div id="due-list"><p class="muted" data-i18n="due.empty">Nothing due. Nice.</p></div>
   </section>
 
-  <section id="board" class="board" aria-label="Sales pipeline board"></section>
-  <p class="hint">Tip: drag cards between columns, or use ◀ ▶ on a card. Click a card to view / edit details.</p>
+  <section id="board" class="board" data-i18n-attr="aria-label:board.aria" aria-label="Sales pipeline board"></section>
+  <p class="hint" data-i18n="board.hint">Tip: drag cards between columns, or use ◀ ▶ on a card. Click a card to view / edit details.</p>
 </main>
 
 <!-- Add / Edit panel -->
 <div id="panel-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="panel-title">
   <form id="lead-form" class="panel">
-    <div class="panel-head"><h2 id="panel-title">Add lead</h2><button type="button" id="close-panel" class="icon-btn" aria-label="Close">✕</button></div>
+    <div class="panel-head"><h2 id="panel-title">Add lead</h2><button type="button" id="close-panel" class="icon-btn" data-i18n-attr="aria-label:panel.close" aria-label="Close">✕</button></div>
     <input type="hidden" id="f-id">
-    <label>Person name *<input id="f-name" required placeholder="e.g. Priya Sharma"></label>
-    <label>Company / deal *<input id="f-company" required placeholder="e.g. Sharma Dental Clinic — Website revamp"></label>
-    <label>Contact<input id="f-contact" placeholder="Phone or email"></label>
+    <label><span data-i18n="panel.name">Person name *</span><input id="f-name" required data-i18n-attr="placeholder:panel.namePlaceholder" placeholder="e.g. Priya Sharma"></label>
+    <label><span data-i18n="panel.company">Company / deal *</span><input id="f-company" required data-i18n-attr="placeholder:panel.companyPlaceholder" placeholder="e.g. Sharma Dental Clinic — Website revamp"></label>
+    <label><span data-i18n="panel.contact">Contact</span><input id="f-contact" data-i18n-attr="placeholder:panel.contactPlaceholder" placeholder="Phone or email"></label>
     <div class="grid2">
-      <label>Deal value (₹) *<input id="f-value" type="number" min="0" step="500" required placeholder="45000"></label>
-      <label>Probability %<input id="f-probability" type="number" min="0" max="100" step="5"></label>
+      <label><span data-i18n="panel.value">Deal value (₹) *</span><input id="f-value" type="number" min="0" step="500" required placeholder="45000"></label>
+      <label><span data-i18n="panel.probability">Probability %</span><input id="f-probability" type="number" min="0" max="100" step="5"></label>
     </div>
     <div class="grid2">
-      <label>Stage<select id="f-stage"></select></label>
-      <label>Source<select id="f-source"><option>Website</option><option>Instagram DM</option><option>Referral</option><option>Email Outreach</option><option>Walk-in</option></select></label>
+      <label><span data-i18n="panel.stage">Stage</span><select id="f-stage"></select></label>
+      <label><span data-i18n="panel.source">Source</span><select id="f-source"><option value="Website" data-i18n="source.Website">Website</option><option value="Instagram DM" data-i18n="source.Instagram DM">Instagram DM</option><option value="Referral" data-i18n="source.Referral">Referral</option><option value="Email Outreach" data-i18n="source.Email Outreach">Email Outreach</option><option value="Walk-in" data-i18n="source.Walk-in">Walk-in</option></select></label>
     </div>
     <div class="grid2">
-      <label>Expected close<input id="f-close" type="date"></label>
-      <label>Follow-up date<input id="f-followup" type="date"></label>
+      <label><span data-i18n="panel.expectedClose">Expected close</span><input id="f-close" type="date"></label>
+      <label><span data-i18n="panel.followUp">Follow-up date</span><input id="f-followup" type="date"></label>
     </div>
-    <label>Last activity note<textarea id="f-note" rows="3" placeholder="e.g. Sent proposal, awaiting reply"></textarea></label>
+    <label><span data-i18n="panel.note">Last activity note</span><textarea id="f-note" rows="3" data-i18n-attr="placeholder:panel.notePlaceholder" placeholder="e.g. Sent proposal, awaiting reply"></textarea></label>
     <div class="panel-actions">
-      <button type="submit" class="btn primary">Save lead</button>
-      <button type="button" id="delete-lead" class="btn danger hidden">Delete</button>
-      <button type="button" id="cancel-panel" class="btn">Cancel</button>
+      <button type="submit" class="btn primary" data-i18n="panel.save">Save lead</button>
+      <button type="button" id="delete-lead" class="btn danger hidden" data-i18n="panel.delete">Delete</button>
+      <button type="button" id="cancel-panel" class="btn" data-i18n="panel.cancel">Cancel</button>
     </div>
   </form>
 </div>
 
 <footer class="atlas-footer">
   <div class="wrap">
-    <p>Built by Suryansh Thakur — front-end demo, runs entirely in your browser. Part of The Builder's Atlas.</p>
+    <p data-i18n="common.footerBuilt">Built by Suryansh Thakur — front-end demo, runs entirely in your browser. Part of The Builder's Atlas.</p>
     <p class="footer-links">
-      <a href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" rel="noopener noreferrer">Portfolio — The Builder's Atlas</a>
+      <a href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects" rel="noopener noreferrer" data-i18n="common.footerPortfolio">Portfolio — The Builder's Atlas</a>
       <span aria-hidden="true">·</span>
       <a href="https://github.com/beingcrazyasalways/crm-pipeline-dashboard" rel="noopener noreferrer">GitHub — crm-pipeline-dashboard</a>
-      <span class="palette-dots" aria-label="Demo palette: ember amber accent on the Midnight Atlas base">
+      <span class="palette-dots" data-i18n-attr="aria-label:common.paletteAria" aria-label="Demo palette: ember amber accent on the Midnight Atlas base">
         <span class="palette-dot dot-swatch-accent"></span><span class="palette-dot dot-swatch-text"></span><span class="palette-dot dot-swatch-muted"></span><span class="palette-dot dot-swatch-line"></span>
       </span>
     </p>
-    <p class="muted">Front-end demo — not connected to a real CRM. Sample data only — all leads are fictional and stored locally in your browser (localStorage).</p>
+    <p class="muted" data-i18n="common.footerNote">Front-end demo — not connected to a real CRM. Sample data only — all leads are fictional and stored locally in your browser (localStorage).</p>
   </div>
 </footer>
-<script src="app.js?v=2"></script>
+<script src="i18n.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

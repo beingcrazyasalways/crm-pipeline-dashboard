@@ -47,3 +47,9 @@ npx serve .
 ## Built by
 
 Suryansh Thakur — web developer & tech support executive, Delhi NCR. Front-end demo, runs entirely in your browser. Part of The Builder's Atlas.
+
+## Languages / 言語
+
+English and Japanese (日本語) are supported. Use the EN / 日本語 switcher in the top strip, or open the demo with `?lang=ja` (English: `?lang=en`). The choice is remembered in your browser (`localStorage` key `atlas-lang`). Amounts stay in Indian rupees (₹) with Indian digit grouping in both languages, and your own lead names and notes are never translated; sample leads are shown in the selected language until you edit them.
+
+英語と日本語に対応しています。上部の EN / 日本語 スイッチャー、または `?lang=ja` 付きのURLで切り替えられます。選択はブラウザ（`localStorage` の `atlas-lang`）に保存されます。金額は両言語ともインドルピー（₹）のインド式桁区切りで表示され、入力したリード名やメモは翻訳されません。サンプルリードは、編集するまで選択した言語で表示されます。
