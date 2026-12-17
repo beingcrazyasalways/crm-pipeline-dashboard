@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM Sales Pipeline Dashboard — Front-end Demo</title>
+<meta name="description" content="A front-end CRM sales pipeline demo with sample data. Kanban stages, weighted forecast, follow-up reminders. Built by Suryansh Thakur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <p class="eyebrow">Portfolio Demo · CRM / Sales Ops</p>
+    <h1>CRM Sales Pipeline Dashboard</h1>
+    <p class="sub">Front-end demo · sample data · stored in your browser</p>
+  </div>
+  <a class="back-link" href="https://beingcrazyasalways.github.io/Suryansh-Portfolio/">← Back to portfolio</a>
+</header>
+
+<main>
+  <section class="stats" aria-label="Pipeline statistics">
+    <article class="stat"><span>Total pipeline value</span><strong id="stat-total">₹0</strong><small>Open + won deals</small></article>
+    <article class="stat"><span>Weighted forecast</span><strong id="stat-forecast">₹0</strong><small>Σ value × probability (open)</small></article>
+    <article class="stat"><span>Won revenue</span><strong id="stat-won">₹0</strong><small>Closed-won deals</small></article>
+    <article class="stat"><span>Win rate</span><strong id="stat-winrate">0%</strong><small>Won ÷ (Won + Lost)</small></article>
+    <article class="stat"><span>Avg. deal size</span><strong id="stat-avg">₹0</strong><small>Across all leads</small></article>
+    <article class="stat conversion">
+      <span>Conversion by stage</span>
+      <div id="conversion-bars"></div>
+    </article>
+  </section>
+
+  <section class="toolbar" aria-label="Search and actions">
+    <input id="search" type="search" placeholder="Search company, person, note…" aria-label="Search leads">
+    <select id="source-filter" aria-label="Filter by source">
+      <option value="">All sources</option>
+      <option>Website</option><option>Instagram DM</option><option>Referral</option><option>Email Outreach</option><option>Walk-in</option>
+    </select>
+    <button id="open-add" class="btn primary" type="button">+ Add lead</button>
+    <button id="reset-data" class="btn" type="button">Reset sample data</button>
+  </section>
+
+  <section class="reminders" aria-label="Follow-up reminders">
+    <h2>⏰ Due today / Overdue <span id="due-count" class="badge">0</span></h2>
+    <div id="due-list"><p class="muted">Nothing due. Nice.</p></div>
+  </section>
+
+  <section id="board" class="board" aria-label="Sales pipeline board"></section>
+  <p class="hint">Tip: drag cards between columns, or use ◀ ▶ on a card. Click a card to view / edit details.</p>
+</main>
+
+<!-- Add / Edit panel -->
+<div id="panel-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+  <form id="lead-form" class="panel">
+    <div class="panel-head"><h2 id="panel-title">Add lead</h2><button type="button" id="close-panel" class="icon-btn" aria-label="Close">✕</button></div>
+    <input type="hidden" id="f-id">
+    <label>Person name *<input id="f-name" required placeholder="e.g. Priya Sharma"></label>
+    <label>Company / deal *<input id="f-company" required placeholder="e.g. Sharma Dental Clinic — Website revamp"></label>
+    <label>Contact<input id="f-contact" placeholder="Phone or email"></label>
+    <div class="grid2">
+      <label>Deal value (₹) *<input id="f-value" type="number" min="0" step="500" required placeholder="45000"></label>
+      <label>Probability %<input id="f-probability" type="number" min="0" max="100" step="5"></label>
+    </div>
+    <div class="grid2">
+      <label>Stage<select id="f-stage"></select></label>
+      <label>Source<select id="f-source"><option>Website</option><option>Instagram DM</option><option>Referral</option><option>Email Outreach</option><option>Walk-in</option></select></label>
+    </div>
+    <div class="grid2">
+      <label>Expected close<input id="f-close" type="date"></label>
+      <label>Follow-up date<input id="f-followup" type="date"></label>
+    </div>
+    <label>Last activity note<textarea id="f-note" rows="3" placeholder="e.g. Sent proposal, awaiting reply"></textarea></label>
+    <div class="panel-actions">
+      <button type="submit" class="btn primary">Save lead</button>
+      <button type="button" id="delete-lead" class="btn danger hidden">Delete</button>
+      <button type="button" id="cancel-panel" class="btn">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<footer>
+  <p>Built by Suryansh Thakur · Front-end demo — not connected to a real CRM.</p>
+  <p class="muted">Sample data only — all leads are fictional and stored locally in your browser (localStorage).</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
