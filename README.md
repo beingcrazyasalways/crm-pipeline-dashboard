@@ -1,5 +1,12 @@
 # The Sales Floor — CRM Sales Pipeline Dashboard
 
+[![Live demo](https://img.shields.io/badge/Live%20demo-Open%20now-E9A13B?style=flat-square)](https://beingcrazyasalways.github.io/crm-pipeline-dashboard/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE) ![Last commit](https://img.shields.io/github/last-commit/beingcrazyasalways/crm-pipeline-dashboard?style=flat-square)
+
+**▶ Try it live:** https://beingcrazyasalways.github.io/crm-pipeline-dashboard/ — no install, runs in your browser.
+
+![CRM Sales Pipeline Dashboard screenshot](docs/screenshot.webp)
+
+
 **Workshop No. 5 of [The Builder's Atlas](https://beingcrazyasalways.github.io/Suryansh-Portfolio/#projects)** — a front-end CRM sales pipeline demo: Kanban board, weighted forecast, and follow-up reminders, built with vanilla HTML, CSS, and JavaScript. No build step, no backend, no external APIs.
 
 **Live demo:** https://beingcrazyasalways.github.io/crm-pipeline-dashboard/
@@ -53,3 +60,14 @@ Suryansh Thakur — web developer & tech support executive, Delhi NCR. Front-end
 English and Japanese (日本語) are supported. Use the EN / 日本語 switcher in the top strip, or open the demo with `?lang=ja` (English: `?lang=en`). The choice is remembered in your browser (`localStorage` key `atlas-lang`). Amounts stay in Indian rupees (₹) with Indian digit grouping in both languages, and your own lead names and notes are never translated; sample leads are shown in the selected language until you edit them.
 
 英語と日本語に対応しています。上部の EN / 日本語 スイッチャー、または `?lang=ja` 付きのURLで切り替えられます。選択はブラウザ（`localStorage` の `atlas-lang`）に保存されます。金額は両言語ともインドルピー（₹）のインド式桁区切りで表示され、入力したリード名やメモは翻訳されません。サンプルリードは、編集するまで選択した言語で表示されます。
+
+## Engineering notes
+
+- Forecasting is stage-probability weighted: each open deal contributes value × stage probability to the weighted forecast, alongside raw pipeline total.
+- Win rate, won revenue and average deal size are computed from the same pipeline state, so every number on screen agrees.
+- Stage/source labels localise for display while the underlying pipeline data stays canonical.
+- Dates are formatted per locale (`fmtDate`) instead of assuming one region's convention.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE). Built by [Suryansh Thakur](https://github.com/beingcrazyasalways) as part of [The Builder's Atlas](https://beingcrazyasalways.github.io/Suryansh-Portfolio/).
